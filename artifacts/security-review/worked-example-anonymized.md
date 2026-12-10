@@ -1,4 +1,4 @@
-# Security review — WealthCoach, commit 4e87368 (WORKED EXAMPLE)
+# Security review — ExampleApp, commit <candidate-sha> (WORKED EXAMPLE)
 
 > **This is a worked example, not an assessment and not a decision.** It shows how
 > [`templates/security-review.md`](../../templates/security-review.md) is filled from evidence that
@@ -14,9 +14,9 @@
 
 | Field | Value |
 | --- | --- |
-| Project / repository | WealthCoach (`mikeycdavis/WealthCoach`) |
-| Release label | EXAMPLE: `develop` at the merge of PR 262 (no release tag exists in evidence read) |
-| Source revision (full commit SHA) | `4e87368299ebd8dca8ad48577680d3878d9d3786` (merged 2026-12-01) |
+| Project / repository | ExampleApp (`example-org/example-app`) |
+| Release label | EXAMPLE: `develop` at the merge of PR NNN (no release tag exists in evidence read) |
+| Source revision (full commit SHA) | `<full-40-hex-candidate-sha>` (merged 2026-12-01) |
 | Artifact identity | none: no built image or package digest was found in the evidence read; the Docker image is built on the host from this revision |
 | Environment(s) the candidate will run in | self-hosted Docker with a scheduler sidecar and a host-run SQL Server (per the project's deployment document) |
 | Differences between the reviewed environment and that environment | unverified: CI and the local gate ran on Linux runners and a throwaway SQL Server container, not the self-hosted host |
@@ -30,8 +30,8 @@
 
 | Trigger | Status | Basis (what was looked at) | Evidence link | Determined by / date |
 | --- | --- | --- | --- | --- |
-| T1 New internet exposure | `undetermined` → treated as fired | The candidate's diff changes no routing or network configuration, but the evidence read does not say whether the deployed instance is reachable from outside its network, so reachability is unknown, not absent. | `git show --stat 4e87368` (13 files; none is routing, middleware or deployment configuration); deployment document | EXAMPLE: unassigned |
-| T2 Material authentication or authorization change | `not-fired` | The 13 changed files are the Plaid provider mapping, the sync runner, one migration, tests, fixtures and documentation. None is the authentication middleware, the request-authorization helper or any session code. | `git show --stat 4e87368` | EXAMPLE: unassigned |
+| T1 New internet exposure | `undetermined` → treated as fired | The candidate's diff changes no routing or network configuration, but the evidence read does not say whether the deployed instance is reachable from outside its network, so reachability is unknown, not absent. | `git show --stat <candidate-sha>` (13 files; none is routing, middleware or deployment configuration); deployment document | EXAMPLE: unassigned |
+| T2 Material authentication or authorization change | `not-fired` | The 13 changed files are the a third-party financial-data provider provider mapping, the sync runner, one migration, tests, fixtures and documentation. None is the authentication middleware, the request-authorization helper or any session code. | `git show --stat <candidate-sha>` | EXAMPLE: unassigned |
 | T3 New tenant boundary | `not-fired` | The project documents a single-user model with no user table; the candidate adds no user or tenant concept. | project authentication document | EXAMPLE: unassigned |
 | T4 New handling of sensitive data | `undetermined` → treated as fired | The candidate adds a nullable column that stores broker-supplied security names (migration 021) and changes how provider identifiers map to symbols. Whether broker names fall in a sensitive class needs the project's data classification, and none was found. | migration `db/migrations/021_holdings_display_name.sql` in the candidate | EXAMPLE: unassigned |
 
@@ -47,7 +47,7 @@ Upstream control references used: none recorded. A real review would declare an 
 | Authentication | no (T2 basis) | none | — | unverified | — |
 | Authorization | no (T2 basis) | none | — | unverified | — |
 | Agent identity | not examined | none | — | unverified | — |
-| Secret handling | no new secret is read by the diff; not examined line by line | automated (section 4) | tracked files contain no private-key block, AWS key id or committed `.env` | no supported pattern detected | CI run 46742469523 |
+| Secret handling | no new secret is read by the diff; not examined line by line | automated (section 4) | tracked files contain no private-key block, AWS key id or committed `.env` | no supported pattern detected | CI run <run-id> |
 | Audit logging | not examined | none | — | unverified | — |
 | Human approval | not examined | none | — | unverified | — |
 | Service accounts | not examined | none | — | unverified | — |
@@ -60,8 +60,8 @@ Upstream control references used: none recorded. A real review would declare an 
 
 | Tool and version | Command or pipeline step | Revision / artifact digest scanned | Rule set or database date | What it can detect | Result | Output retained at |
 | --- | --- | --- | --- | --- | --- | --- |
-| Shell `git grep` | CI step "Secret scan (tracked files)" | `4e87368…` (push run 46742469523) | patterns in the workflow file at that revision | private-key block headers, AWS access key ids, a committed `.env` file | success | GitHub Actions run 46742469523 (retention per the repository's Actions settings) |
-| `npm audit` | CI step "Audit production dependencies": `npm audit --omit=dev --audit-level=high` | `4e87368…` (same run) | npm advisory database as of the run, 2026-12-01 | known high or critical advisories in production dependencies; moderate advisories are tolerated by design | success | same run |
+| Shell `git grep` | CI step "Secret scan (tracked files)" | `<candidate-sha>…` (push run <run-id>) | patterns in the workflow file at that revision | private-key block headers, AWS access key ids, a committed `.env` file | success | GitHub Actions run <run-id> (retention per the repository's Actions settings) |
+| `npm audit` | CI step "Audit production dependencies": `npm audit --omit=dev --audit-level=high` | `<candidate-sha>…` (same run) | npm advisory database as of the run, 2026-12-01 | known high or critical advisories in production dependencies; moderate advisories are tolerated by design | success | same run |
 
 **What the scans do not cover:** other credential shapes; secrets in history or untracked files;
 dependency advisories published after the run; vulnerabilities in the project's own code; the Python
@@ -76,8 +76,8 @@ of the running deployment.
 | --- | --- | --- | --- | --- | --- | --- |
 | none for this candidate | — | — | — | — | — | — |
 
-An earlier manual local gate and a live Plaid sandbox reconciliation exist for the **ST-21 work on a
-different revision** (PR 261 head `ed9450c9337da39fdd71a3738e8da8cd5c186fb5`, evidence folder
+An earlier manual local gate and a live a third-party financial-data provider sandbox reconciliation exist for the **ST-21 work on a
+different revision** (PR 261 head `<full-40-hex-other-sha>`, evidence folder
 `evidence-260`). They test correctness of holdings, not security, and are for another revision, so they
 are listed in section 10 and support nothing here.
 
@@ -135,8 +135,8 @@ if either is fired, an independent assessment or a recorded exception is needed 
 
 | Evidence | Location | Revision | Class | Retained until | Digest |
 | --- | --- | --- | --- | --- | --- |
-| CI run "CI" (secret scan and dependency audit steps, with build, unit, integration and Python-service jobs) | GitHub Actions run 46742469523, WealthCoach repository | `4e87368…` | automated | repository Actions retention | none |
-| Workflow definition | `.github/workflows/ci.yml` at the candidate | `4e87368…` | — | in source control | commit SHA |
-| Candidate diff | `git show --stat 4e87368` | `4e87368…` | — | in source control | commit SHA |
-| Local gate and Plaid sandbox reconciliation (**for another revision**) | `F:\GitHub Evidence\WealthCoach\evidence-260\` | `ed9450c9…` (PR 261 head) | manual and automated, not security | local | none |
-| Scheduled E2E Smoke runs | GitHub Actions runs 47355750985, 47053051998, 46790857061 | `4e87368…` | automated | repository Actions retention | none |
+| CI run "CI" (secret scan and dependency audit steps, with build, unit, integration and Python-service jobs) | GitHub Actions run <run-id>, ExampleApp repository | `<candidate-sha>…` | automated | repository Actions retention | none |
+| Workflow definition | `.github/workflows/ci.yml` at the candidate | `<candidate-sha>…` | — | in source control | commit SHA |
+| Candidate diff | `git show --stat <candidate-sha>` | `<candidate-sha>…` | — | in source control | commit SHA |
+| Local gate and a third-party financial-data provider sandbox reconciliation (**for another revision**) | `<local evidence folder>` | `<other-sha>…` (PR 261 head) | manual and automated, not security | local | none |
+| Scheduled E2E Smoke runs | GitHub Actions runs <run-id>, <run-id>, <run-id> | `<candidate-sha>…` | automated | repository Actions retention | none |
