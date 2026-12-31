@@ -188,7 +188,7 @@ See [docs/local-ci.md](docs/local-ci.md) for prerequisites, the check list, the 
 to debug a failed container, and how local CI relates to the GitHub workflows — which still exist
 and still run the same commands.
 
-**Version 1.1.0** — see [CHANGELOG.md](CHANGELOG.md). 1.0.0 froze the public surface; 1.1.0 adds
+**Version 2.0.0** — see [CHANGELOG.md](CHANGELOG.md) for what each version changed. 1.0.0 froze the public surface; 1.1.0 added
 attestations as the fourth policy mechanism.
 
 **Numbering convention.** Standards files are named `NN-<kebab-title>.md`. Zero-pad single digits

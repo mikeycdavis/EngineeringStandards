@@ -126,6 +126,7 @@ test("#102 P2 (ownership.mjs:125): a backslash-escaped bracket opens or closes n
   assert.deepEqual(issues(`data:[a${B}[b]](${U(25)})`), []); // one real label, closed once, then an unbalanced `]`
   assert.deepEqual(issues(`x:${B}${B}](${U(26)})`), []); // two backslashes are an escaped backslash; the `]` has no label
   // non-firing: a real label is still a label
+  assert.deepEqual(issues(`data:[x${B}${B}](${U(34)})`), [34]); // an escaped backslash does not escape the `]`: the label closes and the link is real (#103 c2)
   assert.deepEqual(issues(`data:${B}${B}[x](${U(30)})`), [30]); // an escaped backslash, then a real `[x]`
   assert.deepEqual(issues(`data:[a${B}]](${U(31)})`), [31]); // the escaped `]` is text; the second one closes
   assert.deepEqual(issues(`x:[#7](${U(7)})`), [7]);

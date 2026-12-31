@@ -9,7 +9,7 @@ is the repository owner and any AI agent working in a project that claims to fol
 
 ## Standards
 
-- **Standards version:** `1.0.0` — declared in [`project-policy.yml`](project-policy.yml)
+- **Standards version:** `2.0.0` — declared in [`project-policy.yml`](project-policy.yml)
 - **Adoption guide:** [`INSTRUCTIONS.md`](INSTRUCTIONS.md)
 - **This repository is its own first adopter** ([Standard 34](standards/34-dogfooding.md)) — the
   policy above is the first dogfooded instance and the pattern adopters copy.
@@ -89,7 +89,7 @@ Project-specific constraints, not a restatement of the standards:
   in — not every requirement across 53 standards. The remainder is disclosed in prose in each
   standard's `## Implementation` section, which nothing counts and nothing notices going stale.
 - **Known blockers:** none.
-- **Next recommended work:** `VERSION` and `CHANGELOG.md` ([Standard 21](standards/21-versioning.md)),
-  so `standardVersion: "1.0.0"` resolves to something published rather than being a forward
-  declaration; then `standards init` ([Standard 33](standards/33-bootstrap-experience.md)) and the
-  `audit` → `validate` rename ([Standard 23](standards/23-standards-validator-cli.md) R2).
+- **Next recommended work:** the open GitHub issues, grouped by the plan in
+  [`artifacts/project-plan-breakdown/`](artifacts/project-plan-breakdown/). `VERSION`, `CHANGELOG.md`,
+  `standards init` and the `audit` / `validate` split already exist; this line named them as future
+  work and was stale.
