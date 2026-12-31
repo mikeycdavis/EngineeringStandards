@@ -308,6 +308,18 @@ test("checkEntries: with no catalog nothing can be shown exemptible, so no entry
   assert.equal(problems[0].id, "fixture-exemption-rule-not-exemptible");
 });
 
+test("checkEntries: an exemptible rule that the catalog does not carry is reported as unknown and not applied (#110)", () => {
+  const emptyCatalog = { rules: new Map() };
+  const entry = { ...GOOD(), rule: FIXTURE_EXEMPTIBLE_RULES[0] };
+  const { valid, problems } = checkEntries([entry], { catalog: emptyCatalog, today: "2026-10-12" });
+  assert.equal(valid.length, 0, "an entry naming a rule the catalog lacks must waive nothing");
+  assert.deepEqual(problems.map((p) => p.id), ["fixture-exemption-unknown-rule"]);
+  // control: the same entry against the real catalog is valid, so the problem above comes from the catalog lacking the rule.
+  const real = checkEntries([entry], { catalog, today: "2026-10-12" });
+  assert.equal(real.valid.length, 1);
+  assert.deepEqual(real.problems, []);
+});
+
 // ---- stale entries -------------------------------------------------------------------------------
 
 test("an entry for a path that is not in the scanned surface is reported, not silently dead", async () => {

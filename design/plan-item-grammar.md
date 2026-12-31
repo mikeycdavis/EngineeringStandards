@@ -65,13 +65,13 @@ walk could not reach the plan directory, or the walk skipped a directory on the 
 | `###` heading with no title | Not a heading (its fields went to the previous heading) | Still an item for the canonical parser (title ""); under ownership a `Tracked by` there is not a claim: problem `plan-claim-untitled-item`, because an item with no title cannot be named as an owner | Q1-A: only a valid `###` item owns a claim |
 | Second `Tracked by` on one item | A second claim (`claimed-twice` for one item) | Only the first is a claim; each later one is problem `plan-tracked-by-duplicate` | Q3-A |
 | Malformed `Tracked by` (en dash, hyphen, misplaced colon, colon-less, wrapped, `*` bullet) | No claim, silently, so the issue read `absent-from-plan` | No claim; problem `plan-tracked-by-malformed` | Q1/Q3: never silent |
-| Plan file in a subdirectory | Ignored | Read | Q4-A |
+| Plan file in a subdirectory | Ignored | A supporting document; it yields no claim (ST-24 part B amended Q4-A) | Q4-A, as amended by ST-24 part B |
 | Plan file unreadable, truncated or skipped | Read without a cap | `NOT_EVALUATED` | Q4-A |
 | Fenced code | Read as plan text | Read as plan text | Q2-A, accepted behaviour |
 | Link extraction cost | Quadratic in the longest unspaced token | Linear | Q5-A |
 
 Every difference in the table is an owner-approved narrowing or a surfaced problem; none turns a legacy
-problem or absence into a claim, except discovery of nested plan files (Q4-A), which makes more plans visible.
+problem or absence into a claim. Nested plan files, which Q4-A first proposed to read, are supporting documents that yield no claim (ST-24 part B; `test/plan-grammar-differential.test.mjs`, `test/ownership-plan-problems.test.mjs`).
 The differential test (`test/plan-grammar-differential.test.mjs`) holds a frozen copy of the old grammar
 (`test/fixtures/legacy-plan-grammar/legacy.mjs`) against the new one over the repository's plan files, the
 fixtures, every plan literal the existing tests write, and the probe set.
